@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<string_table>
+  <string id="st_gwd_menu_breach_name"><text>Breach</text></string>
+  <string id="st_gwd_menu_breach_desc"><text>A mutant attack at the bridge. Large numbered commands on the right with red highlights.</text></string>
+</string_table>

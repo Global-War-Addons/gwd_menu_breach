@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<string_table>
+  <string id="st_gwd_menu_breach_name"><text>Прорыв</text></string>
+  <string id="st_gwd_menu_breach_desc"><text>Схватка с мутантами у моста. Крупные пронумерованные команды справа и красная подсветка.</text></string>
+</string_table>

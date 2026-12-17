@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<w>
+  <image x="0" y="0" width="1" height="1" stretch="1"/>
+  <series x="860.16" y="81.0667" width="128" height="19.6267"><text font="dossier_gw_ls11_heading26" r="241" g="232" b="219" align="l" vert_align="c" complex_mode="0">st_gwd_menu_breach_series</text></series>
+  <title x="733.44" y="102.4" width="156.8" height="75.0933"><text font="dossier_gwd_menu_breach_title" r="241" g="232" b="219" align="l" vert_align="c" complex_mode="0">st_gwd_menu_breach_title</text></title>
+  <suffix x="893.44" y="102.4" width="104.96" height="75.0933"><text font="dossier_gwd_menu_breach_title" r="255" g="81" b="56" align="l" vert_align="c" complex_mode="0">st_gwd_menu_breach_suffix</text></suffix>
+  <btn_credits x="698.24" y="240.64" width="286.08" height="58.0267">
+    <label x="0" y="0" width="241.92" height="58.0267"><text font="dossier_gwd_menu_breach_label" r="241" g="232" b="219" align="r" vert_align="c" complex_mode="0">st_gwd_menu_breach_war</text></label>
+    <number x="245.76" y="0" width="28.8" height="58.0267"><text font="dossier_gw_ls11_mono25" r="255" g="228" b="197" align="c" vert_align="c" complex_mode="0">st_gwd_menu_breach_num0</text></number>
+  </btn_credits>
+  <btn_load x="698.24" y="300.3733" width="286.08" height="58.0267">
+    <label x="0" y="0" width="241.92" height="58.0267"><text font="dossier_gwd_menu_breach_label" r="241" g="232" b="219" align="r" vert_align="c" complex_mode="0">st_gwd_menu_breach_load</text></label>
+    <number x="245.76" y="0" width="28.8" height="58.0267"><text font="dossier_gw_ls11_mono25" r="255" g="228" b="197" align="c" vert_align="c" complex_mode="0">st_gwd_menu_breach_num1</text></number>
+  </btn_load>
+  <btn_faction_editor x="698.24" y="360.1067" width="286.08" height="58.0267">
+    <label x="0" y="0" width="241.92" height="58.0267"><text font="dossier_gwd_menu_breach_label" r="241" g="232" b="219" align="r" vert_align="c" complex_mode="0">st_gwd_menu_breach_factions</text></label>
+    <number x="245.76" y="0" width="28.8" height="58.0267"><text font="dossier_gw_ls11_mono25" r="255" g="228" b="197" align="c" vert_align="c" complex_mode="0">st_gwd_menu_breach_num2</text></number>
+  </btn_faction_editor>
+  <btn_achievements x="698.24" y="419.84" width="286.08" height="58.0267">
+    <label x="0" y="0" width="241.92" height="58.0267"><text font="dossier_gwd_menu_breach_label" r="241" g="232" b="219" align="r" vert_align="c" complex_mode="0">st_gwd_menu_breach_medal</text></label>
+    <number x="245.76" y="0" width="28.8" height="58.0267"><text font="dossier_gw_ls11_mono25" r="255" g="228" b="197" align="c" vert_align="c" complex_mode="0">st_gwd_menu_breach_num3</text></number>
+  </btn_achievements>
+  <btn_options x="698.24" y="479.5733" width="286.08" height="58.0267">
+    <label x="0" y="0" width="241.92" height="58.0267"><text font="dossier_gwd_menu_breach_label" r="241" g="232" b="219" align="r" vert_align="c" complex_mode="0">st_gwd_menu_breach_options</text></label>
+    <number x="245.76" y="0" width="28.8" height="58.0267"><text font="dossier_gw_ls11_mono25" r="255" g="228" b="197" align="c" vert_align="c" complex_mode="0">st_gwd_menu_breach_num4</text></number>
+  </btn_options>
+  <btn_quit x="698.24" y="552.1067" width="286.08" height="58.0267">
+    <label x="0" y="0" width="241.92" height="58.0267"><text font="dossier_gwd_menu_breach_label" r="241" g="232" b="219" align="r" vert_align="c" complex_mode="0">st_gwd_menu_breach_exit</text></label>
+    <number x="245.76" y="0" width="28.8" height="58.0267"><text font="dossier_gw_ls11_mono25" r="255" g="228" b="197" align="c" vert_align="c" complex_mode="0">st_gwd_menu_breach_num5</text></number>
+  </btn_quit>
+</w>

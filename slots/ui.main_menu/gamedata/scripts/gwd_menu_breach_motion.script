@@ -1,0 +1,148 @@
+-- Fixed pool of CUIStatics. Each node uses the active provider's atlas for its entire life.
+local sprites = {glow={{132, 2, 96, 96}}, dot={{859, 158, 24, 24}}, rain={{2, 2, 126, 152}}, smoke={{232, 2, 96, 96}}, brass={{782, 2, 52, 52}, {838, 2, 52, 52}, {894, 2, 52, 52}, {950, 2, 52, 52}, {2, 158, 52, 52}, {58, 158, 52, 52}, {114, 158, 52, 52}, {170, 158, 52, 52}, {226, 158, 52, 52}, {282, 158, 52, 52}, {338, 158, 52, 52}, {394, 158, 52, 52}, {450, 158, 52, 52}, {506, 158, 52, 52}, {562, 158, 52, 52}, {618, 158, 52, 52}}, mud={{674, 158, 33, 28}, {711, 158, 33, 28}, {748, 158, 33, 28}, {785, 158, 33, 28}, {822, 158, 33, 28}}, flash={{332, 2, 146, 92}, {482, 2, 146, 92}, {632, 2, 146, 92}}}
+local sin, cos, pi, exp = math.sin, math.cos, math.pi, math.exp
+local min, max, floor, abs = math.min, math.max, math.floor, math.abs
+local function wave(t) return 0.5 + 0.5*sin(t) end
+local function frac(t) return t-floor(t) end
+local function seed(i) return frac(sin(72.19*i+5.23)*1987) end
+
+function mount(menu, draw, skin, ox, oy)
+  local layer, r = menu.gw_background.layer, menu.gw_background.texture_rect
+  local sx, sy, x0, y0 = draw.sx, draw.sy, ox, oy
+  if not skin.fit then
+    -- Map artwork coordinates through exactly the same cover crop as the background.
+    sx, sy = 1024*1672/(1600*(r[3]-r[1])), 768*941/(900*(r[4]-r[2]))
+    x0, y0 = -1024*r[1]/(r[3]-r[1]), -768*r[2]/(r[4]-r[2])
+  end
+  local serial = 0
+  local function spawn(id, parent, root)
+    local frames = sprites[id]
+    local f = frames[1]
+    serial = serial+1
+    local node = draw:image_region("fx"..serial, skin.fx, f[1], f[2], f[3], f[4], 0, 0, 1, 1, parent or layer)
+    node:Show(false)
+    local ax, ay, bx, by = sx, sy, x0, y0
+    if parent then
+      ax, ay = draw.sx, draw.sy
+      bx, by = root and ox or 0, root and oy or 0
+    end
+    local visible, lastFrame, tint, px, py, pw, ph = false, 1
+    return function(x,y,w,h,alpha,frame,red,green,blue)
+      if not x or alpha < 0.004 then
+        if visible then node:Show(false) end
+        visible = false
+        return
+      end
+      if not visible then node:Show(true) end
+      visible = true
+      local index = frame and floor(frame)%#frames+1 or 1
+      if index ~= lastFrame then
+        local cut = frames[index]
+        addons.ui.atlas.rect(node,cut[1],cut[2],cut[1]+cut[3],cut[2]+cut[4])
+        lastFrame = index
+      end
+      local color = GetARGB(min(255,floor(alpha*255+0.5)),red or 255,green or 255,blue or 255)
+      if tint ~= color then node:SetTextureColor(color) tint = color end
+      local left, top = bx+(x-w*0.5)*ax, by+(y-h*0.5)*ay
+      if left ~= px or top ~= py then node:SetWndPos(left,top) px,py = left,top end
+      if w ~= pw or h ~= ph then node:SetWndSize(w*ax,h*ay) pw,ph = w,h end
+    end
+  end
+  local function group(id,n)
+    local pool = {}
+    for i=1,n do pool[i]=spawn(id) end
+    return pool
+  end
+  local tiles = menu.tiles
+  local anim = addons.ui.anim
+  local start = anim.now()
+  local u = {hit=-10000, at=-10000, changed=-10000}
+  local next_scene = 0
+  local rain, smoke, sparks = group("rain",33),group("smoke",11),group("dot",19)
+  local flare, coal, water = spawn("glow"),spawn("dot"),spawn("glow")
+  local flash, blast, lens, casing = spawn("flash"),spawn("glow"),spawn("glow"),spawn("brass")
+  local dirt = group("mud",21)
+  local fired = -5
+  local nextShot = 0.53
+  local function scene(t,age)
+    for i,node in ipairs(rain) do
+      local p=frac(seed(i)+t*(0.62+0.58*seed(i+11)))
+      local s=0.64+0.57*seed(i+50)
+      node(112+942*frac(seed(i+9)-0.25*p),-90+1007*p,136*s,161*s,0.28*sin(pi*p))
+    end
+    local burn=wave(8*t)*0.28+0.13*sin(21*t)
+    flare(185,209,272,228,0.28+burn*0.42,nil,255,42,18)
+    coal(182,210,48,59,0.75+burn,nil,255,216,151)
+    water(179,639,244,56,0.09+burn*0.43,nil,255,57,38)
+    for i,node in ipairs(smoke) do
+      local p=frac(i/11+t*0.31)
+      local s=44+p*139
+      node(180+p*120+15*sin(p*10+0.4*t),217-p*218,s,s,0.22*sin(pi*p),nil,246,61,44)
+    end
+    for i,node in ipairs(sparks) do
+      local p=frac(i/19+t*(0.33+0.37*seed(i)))
+      node(181+p*(seed(i+4)-0.24)*147,211-p*155,4,8,sin(pi*p)*0.91,nil,255,181,96)
+    end
+    -- One shot, then let the ejected case and the mud fall under gravity.
+    if (t>=nextShot or age<0.08) and t-fired>0.85 then
+      fired=t
+      nextShot=t+3.9+seed(t)*2.8
+    end
+    local a=t-fired
+    flash(641,416,147,91,1.22-7.5*a,a*21)
+    blast(680,417,277,162,0.78*exp(-a*9),nil,255,165,65)
+    lens(888,384,62,82,0.51*exp(-a*6),nil,255,129,56)
+    casing(809+147*a,404-326*a+503*a*a,30,30,min(1,(0.77-a)*7),a*48)
+    for i,node in ipairs(dirt) do
+      local d=a-seed(i)*0.16
+      if d>0 and d<0.94 then
+        local v=118+286*seed(i+82)
+        local y=626-v*d+487*d*d
+        local w=4+seed(i+16)*14
+        node(372+(seed(i+19)-0.5)*(108+589*d),y,w,w*0.7,min(1,(654-y)/24),d*13+i)
+      else node() end
+    end
+  end
+  local function buttons(now)
+    for i,tile in ipairs(tiles) do
+      local w=skin.w*draw.sx*(0.07+0.93*anim.ease(tile.hover))
+      if w~=tile.last_width then
+        tile.focus:SetWndSize(w,skin.h*draw.sy)
+        tile.focus:SetWndPos(skin.w*draw.sx-w,0)
+        tile.last_width=w
+      end
+      local kick=0
+      if u.focus==i then kick=-4*anim.pulse(u.changed,now,172) end
+      if u.pressed==i then kick=kick+7*anim.pulse(u.at,now,138) end
+      if tile.kick~=kick then
+        tile.number:SetWndPos(tile.npos.x+kick*draw.sx,tile.npos.y)
+        tile.kick=kick
+      end
+    end
+  end
+
+  local function press(index)
+    local now = anim.now()
+    u.pressed, u.at = index, now
+    if now-u.hit>480 then u.hit, u.origin=now,index end
+    next_scene = 0
+  end
+  local function update()
+    local now = anim.now()
+    local focus
+    for i=1,#tiles do
+      if tiles[i].focused and tiles[i].enabled then focus=i break end
+    end
+    if u.focus ~= focus then
+      u.focus = focus
+      if focus then u.changed = now end
+    end
+    local t, age = (now-start)/1000, (now-u.hit)/1000
+    buttons(now,t,age)
+    if now >= next_scene then
+      next_scene = now + 30
+      scene(t,age)
+    end
+  end
+  return {update=update,press=press}
+end

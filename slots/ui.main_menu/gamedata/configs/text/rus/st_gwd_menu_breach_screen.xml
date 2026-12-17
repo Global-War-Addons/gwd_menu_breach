@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<string_table>
+  <string id="st_gwd_menu_breach_rus"><text>RU</text></string>
+  <string id="st_gwd_menu_breach_eng"><text>EN</text></string>
+  <string id="st_gwd_menu_breach_series"><text>S T A L K E R</text></string>
+  <string id="st_gwd_menu_breach_title"><text>GLOBAL</text></string>
+  <string id="st_gwd_menu_breach_suffix"><text>WAR</text></string>
+  <string id="st_gwd_menu_breach_war"><text>НОВАЯ ВОЙНА</text></string>
+  <string id="st_gwd_menu_breach_num0"><text>01</text></string>
+  <string id="st_gwd_menu_breach_load"><text>ЗАГРУЗИТЬ</text></string>
+  <string id="st_gwd_menu_breach_num1"><text>02</text></string>
+  <string id="st_gwd_menu_breach_factions"><text>РЕДАКТОР ФРАКЦИЙ</text></string>
+  <string id="st_gwd_menu_breach_num2"><text>03</text></string>
+  <string id="st_gwd_menu_breach_medal"><text>ДОСТИЖЕНИЯ</text></string>
+  <string id="st_gwd_menu_breach_num3"><text>04</text></string>
+  <string id="st_gwd_menu_breach_options"><text>ОПЦИИ</text></string>
+  <string id="st_gwd_menu_breach_num4"><text>05</text></string>
+  <string id="st_gwd_menu_breach_exit"><text>ВЫХОД</text></string>
+  <string id="st_gwd_menu_breach_num5"><text>06</text></string>
+</string_table>
